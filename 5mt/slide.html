@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRIAD 5MT slide, version 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1600px 900px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; }
+  body {
+    position: relative; overflow: hidden; background: #ffffff; color: #1b1b1b;
+    font-family: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .abs { position: absolute; }
+  :root { --red: #c8102e; --green: #17794a; --grey: #6e6e6e; }
+
+  .title { left: 70px; top: 40px; font-size: 34px; }
+  .title b { color: var(--red); letter-spacing: 1px; margin-right: 14px; }
+  .title span { color: var(--grey); }
+
+  .hook { left: 70px; top: 98px; width: 760px; font-size: 64px; font-weight: 700; line-height: 1.08; }
+
+  /* Today: three notes that look the same */
+  .lab { font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .l-today { left: 70px; top: 268px; color: var(--grey); }
+  .l-app { left: 945px; top: 40px; color: var(--green); }
+  .note {
+    width: 232px; height: 160px; top: 314px; padding: 16px 18px;
+    background: #fffdf4; border: 1px solid #e3ddc7; box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  }
+  .note .yr { font-size: 36px; font-weight: 700; line-height: 1; color: #555; }
+  .note .txt { font-size: 28px; line-height: 1.12; margin-top: 12px; }
+  .n1 { left: 70px;  transform: rotate(-2deg); }
+  .n2 { left: 330px; transform: rotate(1.5deg); }
+  .n3 { left: 590px; transform: rotate(-1deg); }
+  .ask { left: 70px; top: 492px; font-size: 40px; font-weight: 700; color: var(--red); }
+  .ask span { margin-left: 16px; }
+
+  .msg { left: 70px; top: 562px; width: 790px; font-size: 32px; line-height: 1.25; }
+  .msg b { color: var(--green); }
+
+  .nums { left: 70px; top: 680px; display: grid; grid-template-columns: 200px 280px 260px; }
+  .nums div { font-size: 24px; color: var(--grey); line-height: 1.15; }
+  .nums b { display: block; font-size: 48px; color: #1b1b1b; line-height: 1.05; }
+  .data { left: 70px; top: 780px; font-size: 24px; color: var(--grey); }
+
+  /* The app */
+  .app { left: 945px; top: 84px; width: 560px; }
+  .app .frame { border: 1px solid #d8d8d8; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,0.12); }
+  .app .bar { height: 38px; background: #ececef; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 20px; color: #555; }
+  .app .bar i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+  .app .bar span { flex: 1; text-align: center; margin-right: 60px; }
+  .app img { display: block; width: 100%; }
+  .mark { position: absolute; left: -24px; width: 46px; height: 46px; border-radius: 50%; color: #fff; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+  .m1 { top: 300px; background: var(--green); }
+  .m2 { top: 461px; background: var(--green); }
+  .legend { left: 945px; top: 754px; width: 520px; font-size: 24px; line-height: 1.3; }
+  .legend div { display: flex; gap: 10px; align-items: baseline; }
+  .legend i { font-style: normal; display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff; font-size: 19px; font-weight: 700; align-items: center; justify-content: center; flex: none; }
+
+  .names { left: 70px; bottom: 34px; font-size: 26px; }
+  .names span { color: var(--grey); margin-left: 18px; }
+  .refs { left: 70px; bottom: 10px; font-size: 14px; color: #9a9a9a; }
+  .repo { right: 55px; bottom: 22px; display: flex; align-items: flex-end; gap: 14px; font-size: 18px; color: var(--grey); text-align: right; line-height: 1.3; }
+  .repo img { width: 86px; height: 86px; }
+</style>
+</head>
+<body>
+
+<div class="abs title"><b>TRIAD</b><span>Trusted RDF Interoperable Agent Data</span></div>
+<div class="abs hook">“Is she allergic to penicillin?”</div>
+
+<div class="abs lab l-today">Your file today</div>
+<div class="abs note n1">
+  <div class="yr">2019</div>
+  <div class="txt">Penicillin allergy</div>
+</div>
+<div class="abs note n2">
+  <div class="yr">2024</div>
+  <div class="txt">Penicillin allergy (copied)</div>
+</div>
+<div class="abs note n3">
+  <div class="yr">2026</div>
+  <div class="txt">Allergy test negative</div>
+</div>
+<div class="abs ask">Which one is true? <span>Who wrote it?</span></div>
+
+<div class="abs msg">With <b>TRIAD</b>, every fact keeps <b>who said it</b>, and a new fact <b>replaces</b> the old one. The old one stays as history.</div>
+
+<div class="abs nums">
+  <div><b>57,022</b>facts</div>
+  <div><b>1.3 M</b>knowledge-graph links</div>
+  <div><b>16/16</b>answers match SQL</div>
+</div>
+<div class="abs data">Data: 113 synthetic patients (Synthea, HL7 FHIR R4). No real people.</div>
+
+<div class="abs lab l-app">TRIAD answers</div>
+<div class="abs app">
+  <div class="frame">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>TRIAD Care Assistant</span></div>
+    <img src="img/answer_narrow.png" alt="The Care Assistant answers: No. A physician ruled it out with an allergy test on Oct 2, 2026. It shows the assertion and the two superseded assertions with a line through them.">
+  </div>
+  <div class="mark m1">1</div>
+  <div class="mark m2">2</div>
+</div>
+
+<div class="abs legend">
+  <div><i>1</i><span><b>Who</b> said it: a physician, with a test</span></div>
+  <div><i>2</i><span><b>What it replaces:</b> old notes, kept</span></div>
+</div>
+
+<div class="abs names">Asish A. George, Mohamed Khaled<span>University of Victoria</span></div>
+<div class="abs refs">Standards: HL7 FHIR R4, openEHR, W3C OWL 2, R2RML, SPARQL 1.1. Stores: SQLite, Virtuoso 7.2, Oxigraph.</div>
+<div class="abs repo"><div>github.com/<br>MohamedKhalidmk/TRIAD</div><img src="qr.svg" alt="QR code to the repository"></div>
+
+</body>
+</html>
