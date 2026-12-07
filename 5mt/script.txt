@@ -1,0 +1,72 @@
+TRIAD 5MT SCRIPT
+================
+
+The talk for the 5MT on December 7, 2026. Slide: 6_5MT_slide.pdf.
+The slide is the only thing on the screen (no video and no live app).
+
+- Mohamed Khaled: The story, why it is important, how data is kept today, what is missing, the proposed model. Slide: Left half: "Your file today". About 340 words with the suggestions (295 without), about 2 min 15 s.
+- Asish A. George: How we built it, what it can do, the close. Slide: Numbers row and right half: "TRIAD answers". About 310 words, about 2 min 5 s.
+
+Total: about 4 min 45 s at 150 words a minute, with the suggestions. The limit is 5 min. If the practice run goes over, cut first the sentence "Did we lose anything on the way?" and its answer in Part 2.
+
+The text in [Suggested: ...] is a proposed change to Part 1. Mohamed Khaled decides if he uses it.
+
+PART 1: MOHAMED KHALED
+======================
+
+We all know how clinics and hospitals can sometimes be really slow. So we looked at the clinical process, from the phone call to the front desk, to the nurse, to the doctor, to find where time is wasted.
+
+We found that doctors in Canada spend about nine hours a week on paperwork, almost 20% of their time, and a lot of that is just reading through your file. A lot of it could be avoided.
+
+So we looked at how clinical data is stored today. The two big standards are FHIR and openEHR. [Suggested: FHIR is how hospital systems send records to each other. openEHR is how they store them. Both can record an author and keep old versions, but only as an optional field, or for a whole document, not for each fact.] And when we looked at how they're used, we found two big problems.
+
+The first is authorship. Imagine you diagnose yourself and send it in an email. It goes into your file as a note. Then a nurse writes her professional opinion. It also goes in as a note. When the doctor reads them, he can't tell who said which. Your guess looks the same as the nurse's, unless you're a nurse, of course.
+
+The second is outdated facts shown as if they still matter. Say you reported a penicillin allergy in 2019, and in 2024 another clinic copied it into your file. Then in 2026 you got tested, and you're not allergic anymore. When the doctor opens your file, he sees all three (optional: "like the three notes on the left"), with nothing saying which one is current. He can easily trust the old ones [suggested: "and pick a weaker antibiotic for no reason."] The other option is to delete the old data, but then you lose the history.
+
+So we built TRIAD. Every fact keeps who said it, and when a fact changes, the new one replaces the old one, which stays as history. The doctor sees what's true now, and can still see the story behind it. Asish will show you how we built it.
+
+PART 2: ASISH A. GEORGE
+=======================
+
+HOW WE BUILT IT (ABOUT 50 S)
+----------------------------
+
+Thanks, Khaled.
+
+First, we needed patients. We can't use real medical records, so we used Synthea, a tool that makes realistic but fake patients in the FHIR standard. That gave us 112 patients. We added one more by hand: Elena, with the same penicillin story Khaled just told you.
+
+Then we built TRIAD in two steps.
+Step one: a normal database, with 57,000 facts. Each fact is saved with who said it, and when.
+Step two: a knowledge graph. We wrote a dictionary of the hospital: patients, doctors, facts, and how they connect. Then we turned every row of the database into short sentences, like "this fact replaces that fact." That's 1.3 million sentences, in the graph database Virtuoso. (Slide: the numbers row.)
+
+Did we lose anything on the way? We asked both versions the same 16 questions. All 16 gave the same answers.
+
+WHAT IT CAN DO (ABOUT 75 S)
+---------------------------
+
+Now, let's see it work. On the right is our app. A doctor opens Elena's file and asks: "Is she allergic to penicillin?"
+The answer: "No. A physician ruled it out with an allergy test on October 2nd."
+
+Look at number 1. It says who: a physician. Not the patient, not a copy. That's our first problem, authorship.
+
+Now number 2. The two old notes are still there, crossed out: the 2019 report and the 2024 copy. That's our second problem. Nothing is deleted, and nothing old looks current. (Pause.)
+
+To get this, the system follows the "replaces" links back from the newest fact. The doctor doesn't read three notes and guess.
+
+And this is one screen of a full hospital app on the same knowledge graph: the front desk checks patients in, nurses triage, doctors treat, transfer and discharge, and patients can see who opened their file. Every step adds facts with an author.
+
+CLOSE (ABOUT 15 S)
+------------------
+
+So, remember those nine hours of paperwork? Part of it is reading files like this one.
+With TRIAD, the doctor asks "what is true now, and who said it?" and gets one clear answer.
+
+Thank you.
+
+NOTES
+=====
+
+- Keep the source of "nine hours a week" ready. The close of Part 2 uses this number.
+- Read the full talk aloud with a timer before the class. Speak slowly, and stop for a short time when you move from one part to the next.
+- The numbers on the slide come from the Milestone 5 build: 57,022 assertions, 1,298,482 triples in the ABox graph, and 16 of 16 SQL queries give the same rows in SPARQL.
